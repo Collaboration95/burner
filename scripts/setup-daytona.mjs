@@ -23,7 +23,7 @@ if (existing) {
 const image = Image.fromDockerfile(path.join(ROOT, 'image', 'Dockerfile'));
 const t = Date.now();
 await dt.snapshot.create(
-  { name: NAME, image, resources: { cpu: 2, memory: 4, disk: 8 } },
+  { name: NAME, image, resources: { cpu: Number(process.env.BURNER_CPU || 2), memory: Number(process.env.BURNER_MEM_GB || 2), disk: Number(process.env.BURNER_DISK_GB || 6) } },
   { onLogs: (l) => process.stdout.write(l.endsWith('\n') ? l : l + '\n'), timeout: 900 },
 );
 console.log(`snapshot ${NAME} ready in ${((Date.now() - t) / 1000).toFixed(0)}s`);
