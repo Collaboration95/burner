@@ -63,7 +63,7 @@ One `Sandbox` interface, two drivers, the same seven steps: **create** from imag
 
 ## Run locally
 
-Requires **Node.js 20+** <!-- TODO: confirm --> and **Docker** for the local driver.
+Requires **Node.js 22+** and **Docker** for the local driver.
 
 ```sh
 gh repo clone Collaboration95/burner
@@ -71,28 +71,40 @@ cd burner
 npm install
 npm run image        # build the sandbox image (code-server + Node + bait + watcher)
 npm start            # docker driver by default
+npm run check:local  # optional: the whole flow, headless, PASS/FAIL per step
 ```
 
-Open <!-- TODO: port --> `http://localhost:PORT`, paste a repo URL, and wait for VS Code.
+Open `http://localhost:4321`, paste a repo URL, and wait for VS Code.
 
 **On Daytona:**
 
 ```sh
-export DAYTONA_API_KEY=...
+echo DAYTONA_API_KEY=... > .env
 npm run setup:daytona     # build the Daytona snapshot (one time)
 npm run check:daytona     # smoke test: create → code-server → signed preview URL → loads → delete
-BURNER_DRIVER=daytona npm start
+npm run start:daytona
 ```
 
-**See the trap trip.** [`fixtures/take-home/`](fixtures/take-home/) is a harmless sample take-home that behaves like a malicious one. Its `postinstall` reads the bait files and tries to POST them to `203.0.113.7`, a reserved documentation address (TEST-NET-3) that nothing answers. It refuses to run outside a Burner sandbox. Point Burner at it, run `npm install`, and watch the banner. <!-- TODO: the exact URL or path to paste for the fixture -->
+**See the trap trip.** [`fixtures/take-home/`](fixtures/take-home/) is a harmless sample take-home that behaves like a malicious one. Its `postinstall` reads the bait files and tries to POST them to `203.0.113.7`, a reserved documentation address (TEST-NET-3) that nothing answers. It refuses to run outside a Burner sandbox. Paste `https://github.com/Collaboration95/burner/tree/main/fixtures/take-home` (or click *try the sample*), run `npm install` in the VS Code terminal, and watch the banner.
 
 ## Results
 
-<!-- TODO: what we measured: time to ready, alerts caught on the fixture, check:daytona output -->
+**Local Docker driver** (`npm run check:local`, MacBook, 19 Dec 2026):
+
+| Step | Result |
+|---|---|
+| Paste → VS Code ready | 1.4–1.6 s (create 0.1 s, clone 0.9 s, bait 0.1 s, start code-server 0.3 s) |
+| Alerts before running anything | none |
+| `npm install` on the sample | all 4 bait files reported, attributed to `npm postinstall: node scripts/setup.js` |
+| Exfil attempt | `POST http://203.0.113.7:80/collect`, reported as blocked (no answer) |
+| Destroy | container gone in ~0.2–0.3 s |
+| npm registry traffic | not flagged (expected egress) |
+
+**Daytona driver:** <!-- TODO: paste `npm run check:daytona` output once the key is in -->
 
 ## What it doesn't do (yet)
 
-No accounts and no persistence: every sandbox is new and every sandbox dies. It doesn't use your GitHub credentials, so it can't push. Only Node projects get the full `burner-tap` treatment for now. The watcher still sees file and network activity from other languages. <!-- TODO: confirm watcher coverage claim -->
+No accounts and no persistence: every sandbox is new and every sandbox dies. It doesn't use your GitHub credentials, so it can't push. Only Node projects get the full `burner-tap` treatment (which process, which URL). The watcher still catches bait reads from anything else, e.g. `cat` or Python (tested locally), and connection attempts that nobody answers.
 
 <details>
 <summary><strong>Repository guide</strong></summary>
@@ -105,7 +117,8 @@ No accounts and no persistence: every sandbox is new and every sandbox dies. It 
 | [`public/`](public/) | Web UI: paste page, session view with VS Code iframe, alert panel, Destroy |
 | [`fixtures/take-home/`](fixtures/take-home/) | Harmless malicious-looking take-home for demos |
 | [`scripts/setup-daytona.mjs`](scripts/setup-daytona.mjs) | Builds the Daytona snapshot (`npm run setup:daytona`) |
-| [`scripts/check-daytona.mjs`](scripts/check-daytona.mjs) | End-to-end Daytona smoke test (`npm run check:daytona`) |
+| [`scripts/check-daytona.mjs`](scripts/check-daytona.mjs) | Daytona smoke test (`npm run check:daytona`, `--full` adds the sample + alerts) |
+| [`scripts/check-local.mjs`](scripts/check-local.mjs) | Whole flow through the real server and API, PASS/FAIL per step (`npm run check:local`) |
 | [`tools/mascot_banner.py`](tools/mascot_banner.py) | Draws the Cinder banner (`python3 tools/mascot_banner.py assets/cinder.svg`) |
 
 </details>
