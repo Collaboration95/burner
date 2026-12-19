@@ -48,7 +48,10 @@ for (const fn of ['readFile', 'open']) {
 
 // ---- network -----------------------------------------------------------------------------
 const httpMeta = new WeakMap(); // socket -> {method,url}
+// Package registries and GitHub are on Daytona's egress allowlist and are what `npm install` / `git` normally talk to.
+const EXPECTED = /(^|\.)(npmjs\.org|npmjs\.com|yarnpkg\.com|github\.com|githubusercontent\.com|nodejs\.org)$/i;
 function isLocal(host) {
+  if (host && EXPECTED.test(host)) return true;
   return !host || host === 'localhost' || /^127\./.test(host) || host === '::1' || host === '0.0.0.0';
 }
 const origConnect = net.Socket.prototype.connect;

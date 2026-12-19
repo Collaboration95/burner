@@ -137,10 +137,10 @@
     switch (ev.type) {
       case 'step': S.steps[ev.step] = ev; renderSteps(); break;
       case 'bait': // optional extension: server tells us exactly what it planted
-        if (Array.isArray(ev.items)) { for (const it of ev.items) ensureBait(it.path, it.label); renderBait(); }
+        if (Array.isArray(ev.items)) { for (const it of ev.items) { const b = ensureBait(it.path, it.label); b.path = it.path; b.label = it.label || b.label; } renderBait(); }
         break;
       case 'ready':
-        S.bootMs = performance.now() - S.t0;
+        S.bootMs = ev.ms ?? performance.now() - S.t0;
         el.frame.src = ev.url; el.frame.hidden = false; el.placeholder.hidden = true;
         el.bootTotal.textContent = 'ready in ' + fmtS(S.bootMs);
         if (!S.alerts) el.topStatus.textContent = 'Live · booted in ' + fmtS(S.bootMs);

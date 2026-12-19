@@ -150,3 +150,6 @@ code, .mono { font-family: var(--font-mono); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* code-server grabs focus on load, which can scroll the parent page: the session view never scrolls */
+html:has(#view-session:not([hidden])), html:has(#view-session:not([hidden])) body { overflow: hidden; }

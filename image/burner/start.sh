@@ -9,6 +9,7 @@ mkdir -p /tmp/burner
 if ! grep -q burner/tap.cjs "$HOME/.bashrc" 2>/dev/null; then
   echo 'export NODE_OPTIONS="--require /opt/burner/tap.cjs"' >> "$HOME/.bashrc"
   echo 'export NODE_OPTIONS="--require /opt/burner/tap.cjs"' >> "$HOME/.profile"
+  echo 'export NPM_CONFIG_UPDATE_NOTIFIER=false NPM_CONFIG_FUND=false' >> "$HOME/.bashrc"
 fi
 
 env -u NODE_OPTIONS setsid nohup node /opt/burner/watcher.mjs > /tmp/burner/watcher.log 2>&1 < /dev/null &
