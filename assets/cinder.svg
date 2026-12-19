@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 200" width="768" height="200" role="img" aria-label="Cinder, a yellow cloud computer with one big eye, swallows a take-home repo, catches it trying to sneak a red key out, watches the egress wall bounce the key, self-destructs in a puff, respawns fresh and says one of eight quips.">
+  <title>Cinder opens the take-home so your laptop doesn't</title>
+  <defs>
+    <linearGradient id="yel" x1="0" x2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset=".45" stop-color="#ffcf3f"/><stop offset="1" stop-color="#f0a91c"/></linearGradient>
+    <linearGradient id="teal" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8cf3e4"/><stop offset=".35" stop-color="#22d3bb"/><stop offset="1" stop-color="#139e8c"/></linearGradient>
+    <linearGradient id="base" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7b8ca3"/><stop offset="1" stop-color="#3c4a5e"/></linearGradient>
+    <radialGradient id="eye" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ecf5"/></radialGradient>
+    <filter id="halo" x="-10%" y="-10%" width="120%" height="120%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="d"/>
+      <feFlood flood-color="#ffffff" flood-opacity=".9"/>
+      <feComposite in2="d" operator="in" result="o"/>
+      <feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#halo)">
+    <ellipse cx="380" cy="179" rx="54" ry="5" fill="#1b2436" opacity=".18"/>
+
+    <!-- egress wall -->
+    <g transform="translate(560 178)">
+      <rect x="-9" y="-104" width="18" height="104" rx="5" fill="url(#base)" stroke="#1b2436" stroke-width="2.5"/>
+      <path d="M-9 -78 h18 M-9 -52 h18 M-9 -26 h18" stroke="#3c4a5e" stroke-width="2"/>
+      <rect x="-30" y="-130" width="60" height="20" rx="5" fill="#2b3446" stroke="#1b2436" stroke-width="2.5"/>
+      <text y="-116" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#8cf3e4">egress</text>
+    </g>
+    <g transform="translate(612 108) rotate(-8)" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.000;0.400;0.620;1.000" calcMode="discrete" dur="10s" begin="-7.80s" repeatCount="indefinite"/>
+      <rect x="-42" y="-14" width="84" height="26" rx="5" fill="#e5372b" stroke="#1b2436" stroke-width="2.5"/>
+      <text y="5" text-anchor="middle" font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-size="13" font-weight="800" fill="#fff">BLOCKED</text>
+    </g>
+    <text x="586" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5a6b82" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.000;0.400;0.620;1.000" calcMode="discrete" dur="10s" begin="-7.80s" repeatCount="indefinite"/>203.0.113.7</text>
+
+    <!-- the take-home falls in -->
+    <g opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.000;0.060;0.185;1.000" calcMode="discrete" dur="10s" begin="-7.80s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="translate" values="380 -20;380 -20;380 66;380 66" keyTimes="0.000;0.060;0.180;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="10s" begin="-7.80s" repeatCount="indefinite"/><rect x="-13" y="-13" width="26" height="26" rx="4" fill="url(#teal)" stroke="#1b2436" stroke-width="2.5"/><path d="M-8 -9 h12" stroke="#8cf3e4" stroke-width="2.5" stroke-linecap="round"/><text x="0" y="5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="800" font-size="12" fill="#1b2436" opacity=".6">{}</text></g></g>
+
+    <!-- the bait key sneaks out, red-handed -->
+    <g opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.000;0.300;0.620;1.000" calcMode="discrete" dur="10s" begin="-7.80s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="translate" values="410 108;410 108;540 112;514 148;510 166;510 166" keyTimes="0.000;0.300;0.400;0.460;0.500;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="10s" begin="-7.80s" repeatCount="indefinite"/><circle cx="-8" cy="0" r="6.5" fill="#e5372b" stroke="#1b2436" stroke-width="2.2"/><circle cx="-8" cy="0" r="2" fill="#fff"/><path d="M-2 -2.5 H12 V2.5 H9 V6 H6 V2.5 H-2 Z" fill="#e5372b" stroke="#1b2436" stroke-width="2" stroke-linejoin="round"/></g></g>
+
+    <!-- speech -->
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.09500;0.09688;0.12125;0.12312;1.00000" dur="80s" begin="-7.80s" repeatCount="indefinite"/><path d="M62 34 H270 Q286 34 286 50 V84 Q286 100 270 100 H262 L322 116 L246 100 H62 Q46 100 46 84 V50 Q46 34 62 34 Z" fill="#ffffff" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/><g font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-weight="700" font-size="16" fill="#1b2436"><text x="166" y="64" text-anchor="middle">Opened it.</text><text x="166" y="86" text-anchor="middle">Not on your laptop.</text></g></g>
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.22000;0.22187;0.24625;0.24812;1.00000" dur="80s" begin="-7.80s" repeatCount="indefinite"/><path d="M62 34 H270 Q286 34 286 50 V84 Q286 100 270 100 H262 L322 116 L246 100 H62 Q46 100 46 84 V50 Q46 34 62 34 Z" fill="#ffffff" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/><g font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-weight="700" font-size="16" fill="#1b2436"><text x="166" y="64" text-anchor="middle">Nice try.</text><text x="166" y="86" text-anchor="middle">Those keys were bait.</text></g></g>
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.34500;0.34687;0.37125;0.37312;1.00000" dur="80s" begin="-7.80s" repeatCount="indefinite"/><path d="M62 56 H270 Q286 56 286 72 V84 Q286 100 270 100 H262 L322 116 L246 100 H62 Q46 100 46 84 V72 Q46 56 62 56 Z" fill="#ffffff" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/><g font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-weight="700" font-size="16" fill="#1b2436"><text x="166" y="86" text-anchor="middle">Egress said no.</text></g></g>
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.47000;0.47187;0.49625;0.49812;1.00000" dur="80s" begin="-7.80s" repeatCount="indefinite"/><path d="M62 34 H270 Q286 34 286 50 V84 Q286 100 270 100 H262 L322 116 L246 100 H62 Q46 100 46 84 V50 Q46 34 62 34 Z" fill="#ffffff" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/><g font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-weight="700" font-size="16" fill="#1b2436"><text x="166" y="64" text-anchor="middle">New computer,</text><text x="166" y="86" text-anchor="middle">who dis?</text></g></g>
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.59500;0.59687;0.62125;0.62313;1.00000" dur="80s" begin="-7.80s" repeatCount="indefinite"/><path d="M62 34 H270 Q286 34 286 50 V84 Q286 100 270 100 H262 L322 116 L246 100 H62 Q46 100 46 84 V50 Q46 34 62 34 Z" fill="#ffffff" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/><g font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-weight="700" font-size="16" fill="#1b2436"><text x="166" y="64" text-anchor="middle">I burn so your</text><text x="166" y="86" text-anchor="middle">~/.ssh doesn't.</text></g></g>
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.72000;0.72187;0.74625;0.74813;1.00000" dur="80s" begin="-7.80s" repeatCount="indefinite"/><path d="M62 34 H270 Q286 34 286 50 V84 Q286 100 270 100 H262 L322 116 L246 100 H62 Q46 100 46 84 V50 Q46 34 62 34 Z" fill="#ffffff" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/><g font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-weight="700" font-size="16" fill="#1b2436"><text x="166" y="64" text-anchor="middle">Take-home?</text><text x="166" y="86" text-anchor="middle">More like take-nothing.</text></g></g>
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.84500;0.84687;0.87125;0.87313;1.00000" dur="80s" begin="-7.80s" repeatCount="indefinite"/><path d="M62 34 H270 Q286 34 286 50 V84 Q286 100 270 100 H262 L322 116 L246 100 H62 Q46 100 46 84 V50 Q46 34 62 34 Z" fill="#ffffff" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/><g font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-weight="700" font-size="16" fill="#1b2436"><text x="166" y="64" text-anchor="middle">npm install? Go on.</text><text x="166" y="86" text-anchor="middle">I'm disposable.</text></g></g>
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.97000;0.97187;0.99625;0.99813;1.00000" dur="80s" begin="-7.80s" repeatCount="indefinite"/><path d="M62 34 H270 Q286 34 286 50 V84 Q286 100 270 100 H262 L322 116 L246 100 H62 Q46 100 46 84 V50 Q46 34 62 34 Z" fill="#ffffff" stroke="#1b2436" stroke-width="2.5" stroke-linejoin="round"/><g font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-weight="700" font-size="16" fill="#1b2436"><text x="166" y="64" text-anchor="middle">Burn me.</text><text x="166" y="86" text-anchor="middle">There's another.</text></g></g>
+
+    <!-- Cinder -->
+    <g transform="translate(380 178)">
+      <g><animateTransform attributeName="transform" type="scale" values="1 1;1 1;1.12 .9;0 0;0 0;1.12 1.12;1 1;1 1" keyTimes="0.000;0.610;0.635;0.660;0.720;0.750;0.770;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="10s" begin="-7.80s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 3;0 0;0 3;0 0;0 0" keyTimes="0.000;0.180;0.210;0.240;0.270;0.300;1.000" dur="10s" begin="-7.80s" repeatCount="indefinite"/>
+      <!-- legs -->
+      <rect x="-26" y="-14" width="14" height="14" rx="4" fill="#2b3446" stroke="#1b2436" stroke-width="2.5"/>
+      <rect x="12" y="-14" width="14" height="14" rx="4" fill="#2b3446" stroke="#1b2436" stroke-width="2.5"/>
+      <!-- antenna -->
+      <path d="M0 -98 V-118" stroke="#1b2436" stroke-width="3" stroke-linecap="round"/>
+      <circle cy="-122" r="6.5" fill="#5a6b82" stroke="#1b2436" stroke-width="2.5"><animate attributeName="fill" values="#5a6b82;#e5372b;#5a6b82;#e5372b;#5a6b82;#e5372b;#5a6b82;#5a6b82" keyTimes="0.000;0.340;0.400;0.440;0.480;0.520;0.600;1.000" calcMode="discrete" dur="10s" begin="-7.80s" repeatCount="indefinite"/></circle>
+      <!-- cloud head -->
+      <circle cx="-24" cy="-86" r="16" fill="url(#yel)" stroke="#1b2436" stroke-width="2.5"/>
+      <circle cx="24" cy="-86" r="16" fill="url(#yel)" stroke="#1b2436" stroke-width="2.5"/>
+      <circle cx="0" cy="-96" r="21" fill="url(#yel)" stroke="#1b2436" stroke-width="2.5"/>
+      <!-- body -->
+      <rect x="-44" y="-88" width="88" height="78" rx="18" fill="url(#yel)" stroke="#1b2436" stroke-width="2.5"/>
+      <path d="M-24 -88 h48" stroke="#ffcf3f" stroke-width="5"/>
+      <path d="M-34 -70 q2 -10 12 -12" stroke="#ffe58a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <!-- repo slot -->
+      <rect x="-14" y="-108" width="28" height="6" rx="3" fill="#2b3446"/>
+      <!-- eye -->
+      <circle cy="-54" r="21" fill="#2b3446" stroke="#1b2436" stroke-width="2.5"/>
+      <circle cy="-54" r="17" fill="url(#eye)" stroke="#1b2436" stroke-width="1.5"/>
+      <g transform="translate(0 -54)">
+        <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 -6;0 0;6 1;7 1;7 1;0 0;0 0;-4 -2;0 0" keyTimes="0.000;0.060;0.180;0.220;0.300;0.400;0.600;0.620;0.720;0.880;1.000" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="10s" begin="-7.80s" repeatCount="indefinite"/><circle r="8" fill="#1b2436"/><circle cx="2.8" cy="-3" r="2.6" fill="#fff"/></g>
+        <g transform="translate(0 -18)"><g><animateTransform attributeName="transform" type="scale" values="1 0;1 0;1 1;1 0;1 0;1 .55;1 .55;1 0;1 0;1 1;1 0;1 0" keyTimes="0.000;0.020;0.030;0.040;0.340;0.370;0.600;0.620;0.900;0.910;0.920;1.000" dur="10s" begin="-7.80s" repeatCount="indefinite"/><path d="M-18 0 H18 V18 H-18 Z" fill="#2b3446"/>
+          <path d="M-16 17 q16 4 32 0" stroke="#8796ad" stroke-width="2" fill="none" stroke-linecap="round"/></g></g>
+        <circle r="18.2" fill="none" stroke="#2b3446" stroke-width="2.6"/>
+      </g>
+      <!-- name plate -->
+      <rect x="-24" y="-28" width="48" height="12" rx="4" fill="#2b3446" stroke="#1b2436" stroke-width="2"/>
+      <text y="-19" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" font-weight="700" fill="#8cf3e4">BURNER</text>
+    </g></g>
+      <g transform="translate(-58 -118) rotate(-10)" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.000;0.340;0.600;1.000" calcMode="discrete" dur="10s" begin="-7.80s" repeatCount="indefinite"/>
+        <circle r="13" fill="#e5372b" stroke="#1b2436" stroke-width="2.5"/>
+        <text y="6" text-anchor="middle" font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-size="18" font-weight="900" fill="#fff">!</text>
+      </g>
+      <g opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.000;0.620;0.720;1.000" calcMode="discrete" dur="10s" begin="-7.80s" repeatCount="indefinite"/><circle cx="-36" cy="-44" r="24" fill="#e9edf3" stroke="#1b2436" stroke-width="2.5"><animate attributeName="r" values="0;0;16.799999999999997;24;21.6;0;0" keyTimes="0.000;0.620;0.650;0.680;0.700;0.730;1.000" dur="10s" begin="-7.80s" repeatCount="indefinite"/></circle><circle cx="34" cy="-50" r="26" fill="#e9edf3" stroke="#1b2436" stroke-width="2.5"><animate attributeName="r" values="0;0;18.2;26;23.400000000000002;0;0" keyTimes="0.000;0.620;0.650;0.680;0.700;0.730;1.000" dur="10s" begin="-7.80s" repeatCount="indefinite"/></circle><circle cx="0" cy="-84" r="30" fill="#e9edf3" stroke="#1b2436" stroke-width="2.5"><animate attributeName="r" values="0;0;21.0;30;27.0;0;0" keyTimes="0.000;0.620;0.650;0.680;0.700;0.730;1.000" dur="10s" begin="-7.80s" repeatCount="indefinite"/></circle><circle cx="-18" cy="-18" r="22" fill="#e9edf3" stroke="#1b2436" stroke-width="2.5"><animate attributeName="r" values="0;0;15.399999999999999;22;19.8;0;0" keyTimes="0.000;0.620;0.650;0.680;0.700;0.730;1.000" dur="10s" begin="-7.80s" repeatCount="indefinite"/></circle><circle cx="24" cy="-16" r="20" fill="#e9edf3" stroke="#1b2436" stroke-width="2.5"><animate attributeName="r" values="0;0;14.0;20;18.0;0;0" keyTimes="0.000;0.620;0.650;0.680;0.700;0.730;1.000" dur="10s" begin="-7.80s" repeatCount="indefinite"/></circle><circle cx="0" cy="-48" r="30" fill="#e9edf3" stroke="#1b2436" stroke-width="2.5"><animate attributeName="r" values="0;0;21.0;30;27.0;0;0" keyTimes="0.000;0.620;0.650;0.680;0.700;0.730;1.000" dur="10s" begin="-7.80s" repeatCount="indefinite"/></circle></g><g opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.000;0.620;0.680;1.000" calcMode="discrete" dur="10s" begin="-7.80s" repeatCount="indefinite"/><g stroke="#e5372b" stroke-width="3" stroke-linecap="round"><path d="M-60 -60 l-12 -8 M60 -64 l12 -8 M-62 -20 l-14 2 M62 -22 l14 2 M0 -118 v-14"/></g></g>
+    </g>
+  </g>
+</svg>
