@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Burner</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-view="paste">
+  <header class="topbar">
+    <a class="brand" href="/">Burner</a>
+    <span class="topbar-repo" id="topbar-repo"></span>
+    <span class="topbar-status" id="topbar-status"></span>
+  </header>
+
+  <!-- RED BANNER: hidden until first alert -->
+  <section class="alarm" id="alarm" role="alert" aria-live="assertive" hidden>
+    <p class="alarm-kicker" id="alarm-kicker">Caught</p>
+    <h1 class="alarm-headline" id="alarm-headline"></h1>
+    <p class="alarm-detail" id="alarm-detail"></p>
+  </section>
+
+  <!-- VIEW: paste -->
+  <main class="paste" id="view-paste">
+    <h1 class="paste-title">Open the take-home.<br>Not on your laptop.</h1>
+    <p class="paste-lede">Paste a GitHub repo. It opens in VS Code on a throwaway cloud computer seeded with fake secrets. If it reaches for them, you'll see it.</p>
+    <form class="paste-form" id="paste-form" autocomplete="off">
+      <label class="visually-hidden" for="repo-input">GitHub repository URL</label>
+      <input class="paste-input" id="repo-input" name="repo" type="url" placeholder="https://github.com/owner/repo" required spellcheck="false">
+      <button class="btn btn-primary" id="open-btn" type="submit">Open on a burner</button>
+    </form>
+    <p class="paste-error" id="paste-error" role="alert" hidden></p>
+    <button class="link sample-link" id="sample-link" type="button" hidden>try the sample take-home</button>
+    <p class="paste-notice" id="paste-notice" hidden></p>
+    <p class="paste-driver" id="paste-driver"></p>
+  </main>
+
+  <!-- VIEW: session -->
+  <main class="session" id="view-session" hidden>
+    <section class="workspace">
+      <iframe class="workspace-frame" id="workspace-frame" title="VS Code on the burner computer" hidden></iframe>
+      <div class="workspace-placeholder" id="workspace-placeholder">
+        <p>Booting a fresh computer…</p>
+      </div>
+    </section>
+
+    <aside class="sidepanel">
+      <section class="panel-block boot">
+        <h2 class="panel-title">Boot <span class="boot-total" id="boot-total"></span></h2>
+        <ol class="steps" id="steps"></ol>
+      </section>
+
+      <section class="panel-block bait">
+        <h2 class="panel-title">Bait planted</h2>
+        <ul class="bait-list" id="bait-list"></ul>
+      </section>
+
+      <section class="panel-block feed">
+        <h2 class="panel-title">Activity <span class="feed-count" id="feed-count"></span></h2>
+        <ol class="feed-list" id="feed-list"></ol>
+        <p class="feed-empty" id="feed-empty">Watching for reads of bait files and outbound connections.</p>
+      </section>
+
+      <div class="panel-actions">
+        <button class="btn btn-destroy" id="destroy-btn" type="button">Destroy computer</button>
+      </div>
+    </aside>
+  </main>
+
+  <div class="burn" id="burn" hidden><p class="burn-text">Burning…</p></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

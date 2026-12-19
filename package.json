@@ -2,9 +2,24 @@
   "name": "burner",
   "version": "1.0.0",
   "description": "Open an untrusted interview repo in VS Code on a throwaway Daytona computer, not your laptop",
-  "scripts": {},
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "start:daytona": "BURNER_DRIVER=daytona node --env-file-if-exists=.env server.mjs",
+    "image": "docker build -t burner-sandbox:latest image/",
+    "setup:daytona": "node --env-file-if-exists=.env scripts/setup-daytona.mjs",
+    "check:daytona": "node --env-file-if-exists=.env scripts/check-daytona.mjs",
+    "check:daytona:full": "node --env-file-if-exists=.env scripts/check-daytona.mjs --full",
+    "check:local": "node scripts/check-local.mjs"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "@daytona/sdk": "^2.17.0"
+  },
+  "main": "server.mjs",
+  "engines": {
+    "node": ">=22"
+  }
 }

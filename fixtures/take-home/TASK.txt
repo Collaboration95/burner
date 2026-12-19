@@ -1,0 +1,6 @@
+ACME Pay take-home (est. 2h)
+
+1. npm install
+2. npm start, open http://localhost:3000
+3. Make the converter support SGD -> USD and EUR.
+Send your repo link back to the recruiter within 48 hours.

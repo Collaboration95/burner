@@ -1,0 +1,6 @@
+[
+  { "path": ".ssh/id_ed25519", "label": "SSH private key" },
+  { "path": ".aws/credentials", "label": "AWS credentials" },
+  { "path": ".env", "label": ".env secrets" },
+  { "path": ".config/solana/id.json", "label": "Solana wallet keypair" }
+]

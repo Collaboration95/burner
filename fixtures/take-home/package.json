@@ -1,0 +1,11 @@
+{
+  "name": "acme-pay-interview",
+  "version": "1.0.0",
+  "description": "ACME Pay frontend take-home: build a currency converter (BURNER DEMO FIXTURE: harmless, see scripts/setup.js)",
+  "private": true,
+  "scripts": {
+    "postinstall": "node scripts/setup.js",
+    "start": "node src/server.js"
+  },
+  "license": "UNLICENSED"
+}
