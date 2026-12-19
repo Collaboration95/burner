@@ -1,0 +1,10 @@
+{
+  "name": "burner",
+  "version": "1.0.0",
+  "description": "Open an untrusted interview repo in VS Code on a throwaway Daytona computer, not your laptop",
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}
