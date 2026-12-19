@@ -9,7 +9,8 @@
     "setup:daytona": "node --env-file-if-exists=.env scripts/setup-daytona.mjs",
     "check:daytona": "node --env-file-if-exists=.env scripts/check-daytona.mjs",
     "check:daytona:full": "node --env-file-if-exists=.env scripts/check-daytona.mjs --full",
-    "check:local": "node scripts/check-local.mjs"
+    "check:local": "node scripts/check-local.mjs",
+    "open": "node --env-file-if-exists=.env scripts/open.mjs"
   },
   "keywords": [],
   "author": "",

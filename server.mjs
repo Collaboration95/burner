@@ -7,6 +7,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadDriver, parseRepo, Session, getSession, allSessions } from './sandbox/index.mjs';
+import { watchSession, alookEnabled } from './sandbox/alook.mjs';
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const PORT = Number(process.env.PORT || 4321);
@@ -48,6 +49,7 @@ const server = http.createServer(async (req, res) => {
       const s = new Session(driver, repo);
       console.log(`[${s.id}] ${driver.name}: ${repo.cloneUrl}${repo.sub ? ' /' + repo.sub : ''}`);
       s.on('event', (ev) => console.log(`[${s.id}]`, ev.type, ev.step || ev.kind || '', ev.status || ev.path || ev.host || ev.message || ev.url || ''));
+      watchSession(s, { uiUrl: process.env.BURNER_PUBLIC_URL || `http://localhost:${PORT}/` });
       s.boot();
       setTimeout(() => s.destroy(), MAX_MINUTES * 60_000).unref();
       return json(res, 200, { id: s.id });
@@ -79,7 +81,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, process.env.HOST || '127.0.0.1', () => console.log(`Burner on http://localhost:${PORT} (driver: ${driver.name})`));
+server.listen(PORT, process.env.HOST || '127.0.0.1', () => console.log(`Burner on http://localhost:${PORT} (driver: ${driver.name}${alookEnabled ? ', Alook webhook on' : ''})`));
 
 // Never leave computers behind.
 let quitting = false;

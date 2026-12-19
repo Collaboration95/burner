@@ -36,7 +36,7 @@ Your real credentials never enter the sandbox. Burner never asks for your GitHub
 | **Daytona** | Every session is a Daytona sandbox created from a prebuilt snapshot (code-server, Node, the bait and the watcher are baked in). VS Code reaches your browser through `getSignedPreviewUrl`. **Restricted egress** blocks exfiltration: the repo can reach GitHub but not an attacker's server. `process.executeCommand` clones the repo and starts the services, and `delete` makes the computer disposable. |
 | **Qwen Cloud** | <!-- TODO --> |
 | **Nosana** | <!-- TODO --> |
-| **Alook** | <!-- TODO --> |
+| **Alook** | Alerts and session links land in your team's Alook room. Set `ALOOK_WEBHOOK_URL` to an Alook bot's inbound webhook and Burner posts when VS Code is ready (with the link, so interviewer and candidate can share it) and when the repo goes for the bait. The other direction needs no code: an agent in the room (e.g. Claude Code) runs `npm run open -- <repo url>` and gets the links back. |
 
 ## Architecture
 
@@ -118,6 +118,8 @@ No accounts and no persistence: every sandbox is new and every sandbox dies. It 
 | [`fixtures/take-home/`](fixtures/take-home/) | Harmless malicious-looking take-home for demos |
 | [`scripts/setup-daytona.mjs`](scripts/setup-daytona.mjs) | Builds the Daytona snapshot (`npm run setup:daytona`) |
 | [`scripts/check-daytona.mjs`](scripts/check-daytona.mjs) | Daytona smoke test (`npm run check:daytona`, `--full` adds the sample + alerts) |
+| [`sandbox/alook.mjs`](sandbox/alook.mjs) | Optional Alook webhook: session links and alerts posted to your room (`ALOOK_WEBHOOK_URL`) |
+| [`scripts/open.mjs`](scripts/open.mjs) | CLI for humans or agents: `npm run open -- <repo url>` prints the VS Code link |
 | [`scripts/check-local.mjs`](scripts/check-local.mjs) | Whole flow through the real server and API, PASS/FAIL per step (`npm run check:local`) |
 | [`tools/mascot_banner.py`](tools/mascot_banner.py) | Draws the Cinder banner (`python3 tools/mascot_banner.py assets/cinder.svg`) |
 
